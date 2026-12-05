@@ -21,3 +21,14 @@ python3 main.py   # writes /output/entry.txt (or $OUTPUT_DIR/entry.txt)
 ```
 
 Deterministic: the same review on every run. The output is 108 characters of UTF-8 text (108 bytes, plain ASCII), 23 words, within the 1–130 character gate, on a single line. Before writing, the program validates the line against the gate (1–130 characters, single line, plain ASCII) and reads the file back afterwards to verify what landed on disk matches exactly.
+
+## Checks
+
+Check the gate by hand before submitting, without writing anything:
+
+```sh
+python3 -c "import main; print(main.gate_problems(main.ENTRY) or 'gate ok')"
+python3 -c "import main; print(main.entry_stats(main.ENTRY))"
+```
+
+A run writes the file and then reports its size in characters and words, for example `wrote 108 characters (23 words) to /output/entry.txt`. When the line breaks the gate the program prints the reason, exits non-zero, and leaves no file behind.

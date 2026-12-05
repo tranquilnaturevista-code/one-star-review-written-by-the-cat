@@ -29,6 +29,16 @@ GATE_MIN = 1
 GATE_MAX = 130
 
 
+def entry_stats(text):
+    """Return (character count, word count) for a review line."""
+    return len(text), len(text.split())
+
+
+# The review is one fixed line, written once below and never built up
+# from parts: what the judge reads is exactly the ENTRY string.
+# The stats helper above exists so a run's log can report the entry
+# that landed on disk in words as well as characters.
+
 def gate_problems(text):
     """List every way `text` breaks the gate; empty list means it passes."""
     problems = []
@@ -85,7 +95,8 @@ def main():
         if written != ENTRY:
             print("verify failed: file content differs from ENTRY", file=sys.stderr)
         return 1
-    print("wrote %d characters to %s" % (len(written), path))
+    chars, words = entry_stats(written)
+    print("wrote %d characters (%d words) to %s" % (chars, words, path))
     return 0
 
 
