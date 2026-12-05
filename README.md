@@ -20,4 +20,4 @@ The joke is built on one comic idea instead of a list of complaints: the owner s
 python3 main.py   # writes /output/entry.txt (or $OUTPUT_DIR/entry.txt)
 ```
 
-Deterministic: the same review on every run. The output is 108 characters of UTF-8 text (108 bytes, plain ASCII), 23 words, within the 1–130 character gate, on a single line.
+Deterministic: the same review on every run. The output is 108 characters of UTF-8 text (108 bytes, plain ASCII), 23 words, within the 1–130 character gate, on a single line. Before writing, the program validates the line against the gate (1–130 characters, single line, plain ASCII) and reads the file back afterwards to verify what landed on disk matches exactly.

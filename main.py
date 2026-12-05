@@ -7,8 +7,8 @@ The line is fixed: the same review on every run, so the entry the judge
 reads is exactly the line below.
 
 Before writing, the program checks the line against the competition
-gate — UTF-8 text of 1 to 130 characters, not only whitespace, all on
-one line — and exits without writing anything if the gate fails. After
+gate — plain-ASCII text of 1 to 130 characters, not only whitespace, all
+on one line — and exits without writing anything if the gate fails. After
 writing it reads the file back and checks the gate again on the text
 actually on disk. The write is atomic (temp file + rename) so a crash
 mid-write can never leave a half-written entry on disk. Deterministic:
@@ -41,6 +41,8 @@ def gate_problems(text):
         )
     if "\n" in text or "\r" in text:
         problems.append("entry must be a single line")
+    if not text.isascii():
+        problems.append("entry must be plain ASCII")
     return problems
 
 
